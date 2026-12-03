@@ -20,6 +20,7 @@ LONG_MOVE_STEPS = 13
 SAFETY = "セーフティポイント"
 SHOP = "ショップ"
 CHIP_SHOP = "強化チップショップ"
+BUILDABLE = "建築可能"  # 建物を置く場所。盤面データでは隣のマスと結んであるが、移動では通らない
 
 
 class Board:
@@ -42,9 +43,13 @@ class Board:
         )
 
     def exits(self, tile: str, came_from: str | None) -> list[str]:
-        """tile から進める先。来た道は除く(行き止まりなら引き返す)。"""
-        options = [n for n in self.tiles[tile]["next"] if n != came_from]
-        return options or list(self.tiles[tile]["next"])
+        """tile から進める先。来た道は除く(行き止まりなら引き返す)。
+
+        「建築可能」のマスは建物を置く場所なので、移動の経路には数えない。
+        """
+        movable = [n for n in self.tiles[tile]["next"] if self.tiles[n].get("kind") != BUILDABLE]
+        options = [n for n in movable if n != came_from]
+        return options or movable or list(self.tiles[tile]["next"])
 
     def paths(self, start: str, came_from: str | None, steps: int) -> list[tuple[str, ...]]:
         """start から steps 歩進むすべての経路(start 自身は含まない)。"""

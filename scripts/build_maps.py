@@ -40,6 +40,8 @@ TILE_KINDS = {
     "CS": ("強化チップショップ", "Chip Shop"),
     "SP": ("セーフティポイント", "Check Point"),
     "飴": ("怪奇飴のガチャガチャ", "Quirky Candy Machine"),
+    "木": ("建築可能", "Buildable"),
+    "植": ("植物建築ショップ", "Plant Building Shop"),
 }
 # つなぎの記号。矢印は「その向きに敵が優先して進む」または「プレイヤーの初期の向き」
 PRIORITY = {"◀": 1, "▶": 1, "▲": 1, "▼": 1, "◁": 2, "▷": 2, "△": 2, "▽": 2}
@@ -60,6 +62,9 @@ FACING_GLYPHS = set("←→↑↓↘↙↗↖")
 ROW_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
+HEADER_RE = re.compile(r"^\s*\|(?:\s*\|)*\s*0\s*\|")
+
+
 def read_grids(text: str) -> list[tuple[str, list[list[str]]]]:
     """マップページの本文から、盤面の表をすべて取り出す。[(直前の見出し, セルの2次元配列)]"""
     lines = text.splitlines()
@@ -70,11 +75,11 @@ def read_grids(text: str) -> list[tuple[str, list[list[str]]]]:
         line = lines[i]
         if line.startswith("## "):
             heading = line[3:].strip()
-        if re.match(r"^\s*\|\s*0\s*\|", line):
+        if HEADER_RE.match(line):
             width = len(line.split("|")) - 2  # 先頭と末尾は行ラベルの列
             rows = []
             i += 1
-            while i < len(lines) and lines[i].strip() and not re.match(r"^\s*\|\s*0\s*\|", lines[i]):
+            while i < len(lines) and lines[i].strip() and not HEADER_RE.match(lines[i]):
                 cells = [c.strip() for c in lines[i].split("|")][1:]
                 rows.append((cells + [""] * width)[:width])
                 i += 1
@@ -98,12 +103,28 @@ def parse_board(grid: list[list[str]]) -> tuple[dict, list[str]]:
     problems: list[str] = []
     tiles: dict[str, dict] = {}
     cell = {(r, c): s for r, row in enumerate(grid) for c, s in enumerate(row) if s}
+    # 盤面の上下端にだけ付いた行(秋幻の森の上下の「木」の行)はマスの行と隣り合う。
+    # その行のマスは、真下(上の行なら真上)のマスのIDに記号を足した名前で、隣の行にぶら下げる
+    tile_rows = {r for (r, _), s in cell.items() if is_tile(s)}
+    frame_top = 0 if (0 in tile_rows and 1 in tile_rows) else None
+    last = len(grid) - 1
+    frame_bottom = last if (last in tile_rows and last - 1 in tile_rows) else None
+
+    def id_of(r: int, c: int) -> str:
+        if frame_top is not None and r == frame_top:
+            return tile_id(r + 1, c) + cell[(r, c)]
+        if frame_bottom is not None and r == frame_bottom:
+            return tile_id(r - 1, c) + cell[(r, c)]
+        return tile_id(r, c)
+
     for (r, c), symbol in cell.items():
         if is_tile(symbol):
             kind = TILE_KINDS[symbol][0] if symbol in TILE_KINDS else f"スタートポイント({symbol[1]}番手)"
-            tiles[tile_id(r, c)] = {"kind": kind, "symbol": symbol, "next": []}
-        elif r % 2 == 0 and c % 2 == 0 and symbol not in H_GLYPHS | V_GLYPHS:
-            problems.append(f"未知のマス記号 {symbol!r} ({tile_id(r, c)})")
+            tiles[id_of(r, c)] = {"kind": kind, "symbol": symbol, "next": []}
+        elif r % 2 == 0 and c % 2 == 0 and symbol not in H_GLYPHS | V_GLYPHS | DIAG_DOWN_RIGHT | DIAG_DOWN_LEFT | FACING_GLYPHS:
+            # 斜めのつなぎ(／＼↘など)はマスの位置に書かれることがある(秋幻の森)。
+            # つなぎとして解釈できなければ、後の処理で「両端のマスを決められない」として出る
+            problems.append(f"未知のマス記号 {symbol!r} ({id_of(r, c)})")
 
     def walk(r: int, c: int, dr: int, dc: int, same: set[str]) -> tuple[int, int] | None:
         """つなぎの記号をたどって、その先にあるマスの位置を返す。"""
@@ -148,11 +169,11 @@ def parse_board(grid: list[list[str]]) -> tuple[dict, list[str]]:
                 ]
                 target = walk(starts[0][0], starts[0][1], dr, dc, H_GLYPHS | V_GLYPHS) if len(starts) == 1 else None
                 if target:
-                    tiles[tile_id(*starts[0])]["start_facing"] = tile_id(*target)
+                    tiles[id_of(*starts[0])]["start_facing"] = id_of(*target)
                     continue
             problems.append(f"つなぎ {symbol!r} の両端のマスを決められない(表の {r} 行 {c} 列)")
             continue
-        a, b = tile_id(*a_pos), tile_id(*b_pos)
+        a, b = id_of(*a_pos), id_of(*b_pos)
         tiles[a]["next"].append(b)
         tiles[b]["next"].append(a)
         if symbol in POINTS:
@@ -164,6 +185,20 @@ def parse_board(grid: list[list[str]]) -> tuple[dict, list[str]]:
                 priorities.append({"from": tail, "to": head, "priority": PRIORITY[symbol]})
             elif tiles[tail]["symbol"].startswith("P"):
                 tiles[tail]["start_facing"] = head
+    # 「建築可能」のマスは盤面の端に付いていて、つなぎの記号では結ばれない。
+    # 上下左右で隣り合ったマスにぶら下げる(移動で通るマスかどうかは board.py 側で区別する)
+    for (r, c), symbol in cell.items():
+        if not is_tile(symbol) or TILE_KINDS.get(symbol, ("", ""))[0] != "建築可能":
+            continue
+        tid = id_of(r, c)
+        if tiles[tid]["next"]:
+            continue
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb = (r + dr, c + dc)
+            if nb in cell and is_tile(cell[nb]):
+                nid = id_of(*nb)
+                tiles[tid]["next"].append(nid)
+                tiles[nid]["next"].append(tid)
     for tid, tile in tiles.items():
         tile["next"] = sorted(set(tile["next"]))
         if not tile["next"]:
