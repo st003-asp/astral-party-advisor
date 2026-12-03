@@ -1,4 +1,4 @@
-import json
+﻿import json
 from fractions import Fraction as F
 
 from apadvisor import chips, events, knowledge_base, movement, tools
@@ -71,7 +71,7 @@ def test_tools_dispatch():
 
 
 def test_knowledge():
-    assert len(knowledge_base.characters()) == 35
+    assert len(knowledge_base.characters()) == 36
     for ch in knowledge_base.characters():
         assert len(ch["stats"]) == 4 and all(len(s) == 4 for s in ch["stats"])
     assert "カイセイ" in knowledge_base.lookup("カイセイ")

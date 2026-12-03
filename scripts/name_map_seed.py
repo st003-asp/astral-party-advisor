@@ -108,6 +108,9 @@ ATM|ATM|ATM机
 電撃グローブ|Shock Gloves|电击手套
 魔法の矢袋|Magic Quiver|魔法箭袋
 鯉のぬいぐるみ|Carp Plushie|小鲤鱼玩偶
+採集かご|Gathering Basket|
+妖精の翼|Fairy Wings|
+至高の木の枝|Perfect Branch|
 """
 
 CARDS = """\
@@ -174,6 +177,12 @@ CARDS = """\
 防御(特大)|Defense (Card)|防御(特大)
 頭が良くなるグミ|Smartie Gummy|大聪明软糖
 龍の咆哮||龙之咆哮
+疾走キノコ|Swiftshroom|
+仙果スターフルーツ|Celestial Starfruit|
+芳香ピーチ|Fragrant Peach|
+金運の木|Fortune Tree|
+花咲くサボテン|Blooming Cactus|
+電流タンポポ|Electric Dandelion|
 """
 
 MONSTERS = """\
@@ -241,6 +250,11 @@ MONSTERS = """\
 長戟霊|Spear Spirit|长戟灵体
 雰囲気系ロボ|Ambient Enlivener Robot|氛围机器人
 魔法のティーポット|Magic Teapot|魔法茶壶
+目覚ましフクロウ|Clock Owl|
+おもちゃの恐竜|Toy Dinosaur|
+採集クマちゃん|Foraging Bears|
+キッズガオー|Ringleader Gawu|
+救急うさちゃん|First Aid Bunny|
 """
 
 CHARACTERS = """\
@@ -279,6 +293,7 @@ Z3000|Z3000|Z3000
 ルル|Lulu|璐璐
 レン|Ren|恋
 超てんちゃん|KAngel|超绝最可爱天使酱
+ソウリ|Souri|苍鲤
 """
 
 EVENTS = """\
@@ -320,6 +335,7 @@ MAPS = """\
 トーナメント運動場|Knockout Round Stadium|淘汰赛运动场
 決勝大会場|Grand Final Arena|决赛大赛场
 異変図書館||异变图书馆
+秋幻の森|Autumnwood Mirage|
 """
 
 COMMENT = (

@@ -91,7 +91,10 @@
   {"ja": "陰陽鯉", "en": "Intertwined Twin Carps", "zh": "交错双鲤"},
   {"ja": "電撃グローブ", "en": "Shock Gloves", "zh": "电击手套"},
   {"ja": "魔法の矢袋", "en": "Magic Quiver", "zh": "魔法箭袋"},
-  {"ja": "鯉のぬいぐるみ", "en": "Carp Plushie", "zh": "小鲤鱼玩偶"}
+  {"ja": "鯉のぬいぐるみ", "en": "Carp Plushie", "zh": "小鲤鱼玩偶"},
+  {"ja": "採集かご", "en": "Gathering Basket"},
+  {"ja": "妖精の翼", "en": "Fairy Wings"},
+  {"ja": "至高の木の枝", "en": "Perfect Branch"}
  ],
  "card": [
   {"ja": "あなたもどうぞ？", "en": "What you have, I have.", "zh": "你有我有"},
@@ -156,7 +159,13 @@
   {"ja": "防御(大)", "en": "Defense (Card)", "zh": "防御(大)"},
   {"ja": "防御(特大)", "en": "Defense (Card)", "zh": "防御(特大)"},
   {"ja": "頭が良くなるグミ", "en": "Smartie Gummy", "zh": "大聪明软糖"},
-  {"ja": "龍の咆哮", "zh": "龙之咆哮"}
+  {"ja": "龍の咆哮", "zh": "龙之咆哮"},
+  {"ja": "疾走キノコ", "en": "Swiftshroom"},
+  {"ja": "仙果スターフルーツ", "en": "Celestial Starfruit"},
+  {"ja": "芳香ピーチ", "en": "Fragrant Peach"},
+  {"ja": "金運の木", "en": "Fortune Tree"},
+  {"ja": "花咲くサボテン", "en": "Blooming Cactus"},
+  {"ja": "電流タンポポ", "en": "Electric Dandelion"}
  ],
  "monster": [
   {"ja": "お出迎え係", "en": "Receptionist Swallow", "zh": "迎宾燕"},
@@ -222,7 +231,12 @@
   {"ja": "金ちゃん", "en": "Golden Fish", "zh": "金小鱼"},
   {"ja": "長戟霊", "en": "Spear Spirit", "zh": "长戟灵体"},
   {"ja": "雰囲気系ロボ", "en": "Ambient Enlivener Robot", "zh": "氛围机器人"},
-  {"ja": "魔法のティーポット", "en": "Magic Teapot", "zh": "魔法茶壶"}
+  {"ja": "魔法のティーポット", "en": "Magic Teapot", "zh": "魔法茶壶"},
+  {"ja": "目覚ましフクロウ", "en": "Clock Owl"},
+  {"ja": "おもちゃの恐竜", "en": "Toy Dinosaur"},
+  {"ja": "採集クマちゃん", "en": "Foraging Bears"},
+  {"ja": "キッズガオー", "en": "Ringleader Gawu"},
+  {"ja": "救急うさちゃん", "en": "First Aid Bunny"}
  ],
  "character": [
   {"ja": "Z3000", "en": "Z3000", "zh": "Z3000"},
@@ -259,7 +273,8 @@
   {"ja": "ルカ", "en": "Luka", "zh": "星魅琉华"},
   {"ja": "ルル", "en": "Lulu", "zh": "璐璐"},
   {"ja": "レン", "en": "Ren", "zh": "恋"},
-  {"ja": "超てんちゃん", "en": "KAngel", "zh": "超绝最可爱天使酱"}
+  {"ja": "超てんちゃん", "en": "KAngel", "zh": "超绝最可爱天使酱"},
+  {"ja": "ソウリ", "en": "Souri", "zh": "苍鲤"}
  ],
  "event": [
   {"ja": "さて、戦う！", "zh": "战斗，爽！"},
@@ -298,6 +313,7 @@
   {"ja": "予選運動場", "en": "Qualifier's Field", "zh": "海选赛运动场"},
   {"ja": "トーナメント運動場", "en": "Knockout Round Stadium", "zh": "淘汰赛运动场"},
   {"ja": "決勝大会場", "en": "Grand Final Arena", "zh": "决赛大赛场"},
-  {"ja": "異変図書館", "zh": "异变图书馆"}
+  {"ja": "異変図書館", "zh": "异变图书馆"},
+  {"ja": "秋幻の森", "en": "Autumnwood Mirage"}
  ]
 }
